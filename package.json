@@ -1,29 +1,54 @@
 {
-  "name": "@triviumsoftware/chemist",
-  "type": "module",
-  "version": "2.0.5",
-  "description": "Chemist is a packager that bundles source code within a standard Node.js project into a compressed file.",
+  "allowScripts": {
+    "fsevents@2.3.3": true,
+    "esbuild@0.28.2": true
+  },
   "author": "Tramaine L. Gillus",
-  "repository": {
-    "type": "git",
-    "url": "git+ssh://git@github.com/tramaine-codes/chemist.git"
-  },
-  "license": "MIT",
-  "engines": {
-    "node": ">=22",
-    "npm": ">=10"
-  },
   "bin": {
     "chemist": "lib/cli/cli.js"
   },
-  "main": "./lib/index.js",
-  "types": "./lib/index.d.ts",
+  "dependencies": {
+    "@sindresorhus/is": "8.1.0",
+    "archiver": "8.0.0",
+    "boxen": "9.0.0",
+    "chalk": "6.0.1",
+    "commander": "15.1.0",
+    "cosmiconfig": "10.0.1",
+    "del": "9.0.1",
+    "execa": "10.2.1",
+    "listr2": "12.1.0",
+    "make-dir": "5.1.0",
+    "package-directory": "8.2.0",
+    "read-package-up": "12.0.0"
+  },
+  "description": "Chemist is a packager that bundles source code within a standard Node.js project into a compressed file.",
+  "devDependencies": {
+    "@biomejs/biome": "2.6.12",
+    "@commitlint/cli": "21.3.0",
+    "@commitlint/config-conventional": "21.3.0",
+    "@eslint/js": "10.0.1",
+    "@release-it/conventional-changelog": "12.0.2",
+    "@types/archiver": "8.0.0",
+    "@types/node": "26.6.12",
+    "@vitest/coverage-v8": "5.1.2",
+    "barrelsby": "2.8.1",
+    "del-cli": "8.0.1",
+    "husky": "9.1.7",
+    "lint-staged": "17.7.1",
+    "release-it": "21.3.0",
+    "replace-in-files-cli": "4.0.0",
+    "testdouble": "4.1.0",
+    "tsx": "4.23.16",
+    "typescript": "7.1.2",
+    "vitest": "5.1.2"
+  },
+  "engines": {
+    "node": ">=22",
+    "npm": ">=11"
+  },
   "files": [
     "/lib"
   ],
-  "publishConfig": {
-    "access": "public"
-  },
   "keywords": [
     "build",
     "build-tool",
@@ -34,14 +59,20 @@
     "packaging",
     "zip"
   ],
+  "license": "MIT",
+  "main": "./lib/index.js",
+  "name": "@triviumsoftware/chemist",
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "barrels": "barrelsby -c barrelsby.json && npm run format && replace-in-files --regex=$'(export * from \\'.+)?\\';\\n' --replacement=$'$1.js\\';\\n' ./src/index.ts",
     "build": "npm run clean && npm run barrels && npm test && tsc",
     "build:ci": "npm run clean && npm test && tsc",
     "clean": "del-cli lib coverage",
-    "format": "prettier . --write",
-    "lint": "eslint .",
-    "lint:fix": "eslint . --fix",
+    "format": "biome format --write .",
+    "lint": "biome check .",
+    "lint:fix": "biome check --write .",
     "prepack": "npm run build",
     "prepare": "husky",
     "release": "release-it --ci",
@@ -51,41 +82,11 @@
     "typecheck": "tsc -p ./tsconfig.typecheck.json",
     "watch": "tsc -c"
   },
-  "devDependencies": {
-    "@commitlint/cli": "20.5.0",
-    "@commitlint/config-conventional": "20.5.0",
-    "@eslint/js": "10.0.1",
-    "@release-it/conventional-changelog": "10.0.6",
-    "@types/archiver": "7.0.0",
-    "@types/node": "22.19.15",
-    "@vitest/coverage-v8": "4.1.2",
-    "barrelsby": "2.8.1",
-    "del-cli": "7.0.0",
-    "eslint": "10.1.0",
-    "globals": "17.4.0",
-    "husky": "9.1.7",
-    "lint-staged": "16.4.0",
-    "prettier": "3.8.1",
-    "release-it": "19.2.4",
-    "replace-in-files-cli": "4.0.0",
-    "testdouble": "3.20.2",
-    "tsx": "4.21.0",
-    "typescript": "5.9.3",
-    "typescript-eslint": "8.57.2",
-    "vitest": "4.1.2"
+  "repository": {
+    "type": "git",
+    "url": "git+ssh://git@github.com/tramaine-codes/chemist.git"
   },
-  "dependencies": {
-    "@sindresorhus/is": "7.2.0",
-    "archiver": "7.0.1",
-    "boxen": "8.0.1",
-    "chalk": "5.6.2",
-    "commander": "14.0.3",
-    "cosmiconfig": "9.0.1",
-    "del": "8.0.1",
-    "execa": "9.6.1",
-    "listr2": "10.2.1",
-    "make-dir": "5.1.0",
-    "package-directory": "8.2.0",
-    "read-package-up": "12.0.0"
-  }
+  "type": "module",
+  "types": "./lib/index.d.ts",
+  "version": "2.0.5"
 }

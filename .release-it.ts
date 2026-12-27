@@ -1,3 +1,4 @@
+/** biome-ignore-all lint/suspicious/noTemplateCurlyInString: allow release-it syntax */
 import type { Config } from 'release-it';
 
 export default {

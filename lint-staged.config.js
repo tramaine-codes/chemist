@@ -1,4 +1,4 @@
 export default {
-  '*.{js,json,ts,md}': 'prettier --write',
-  '*.{js,ts}': 'eslint --fix',
+  '*.{js,json,md,ts,yml}':
+    'biome check --write --no-errors-on-unmatched --files-ignore-unknown=true',
 };

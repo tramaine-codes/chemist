@@ -1,15 +1,19 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+This file provides guidance to Claude Code (claude.ai/code) when working with
+code in this repository.
 
 ## Project Overview
 
-Chemist is a packager that bundles source code within a standard Node.js project into a compressed file. It clones a fresh copy of the project from Git, builds it, installs production dependencies, and creates a compressed archive.
+Chemist is a packager that bundles source code within a standard Node.js project
+into a compressed file. It clones a fresh copy of the project from Git, builds
+it, installs production dependencies, and creates a compressed archive.
 
 ## Prerequisites
 
 - **Node.js:** Version 20 or higher (specified in `package.json` engines field)
-- **NVM:** The project includes an `.nvmrc` file set to Node 20. Run `nvm use` to automatically switch to the correct version.
+- **NVM:** The project includes an `.nvmrc` file set to Node 20. Run `nvm use`
+  to automatically switch to the correct version.
 
 ## Development Commands
 
@@ -48,15 +52,19 @@ The codebase uses a **layered architecture** with clear separation of concerns:
 
 Application orchestration and domain logic.
 
-- **`Application`** (`src/core/application.ts`): Main entry point. Coordinates configuration loading, workflow selection, and task execution.
-- **`ConfigurationService`** (`src/core/config/configuration-service.ts`): Loads and merges configuration from `chemist.config.cjs` with runtime options.
+- **`Application`** (`src/core/application.ts`): Main entry point. Coordinates
+  configuration loading, workflow selection, and task execution.
+- **`ConfigurationService`** (`src/core/config/configuration-service.ts`): Loads
+  and merges configuration from `chemist.config.cjs` with runtime options.
 - **Models** (`src/core/models/`):
-  - `ProjectContext`: Domain model representing the project's configuration and computed paths
+  - `ProjectContext`: Domain model representing the project's configuration and
+    computed paths
   - `ProjectConfig`: Configuration loaded from file
   - `RuntimeOptions`: CLI-provided options (branch selection)
   - `MergedConfig`: Combined configuration and runtime options
 - **Workflows** (`src/core/workflows/`):
-  - `SynthesisWorkflow`: Full build workflow (cleanup → prepare → clone → install → build → install prod → compress)
+  - `SynthesisWorkflow`: Full build workflow (cleanup → prepare → clone →
+    install → build → install prod → compress)
   - `DownloadWorkflow`: Clone repository to `.chemist` directory
   - `CleanupWorkflow`: Remove `.chemist` and destination directories
   - `PrepareWorkflow`: Cleanup + recreate `.chemist` directory
@@ -74,10 +82,13 @@ Business logic services that encapsulate operations.
 
 Concrete task implementations representing atomic operations.
 
-- **`Task`** (`src/tasks/base.ts`): Interface for executable tasks with description
-- **`ListrTaskRunner`** (`src/tasks/task-runner.ts`): Executes tasks using Listr2 for progress display
+- **`Task`** (`src/tasks/base.ts`): Interface for executable tasks with
+  description
+- **`ListrTaskRunner`** (`src/tasks/task-runner.ts`): Executes tasks using
+  Listr2 for progress display
 - **Git Tasks** (`src/tasks/git/`): `CloneTask`
-- **NPM Tasks** (`src/tasks/npm/`): `BuildTask`, `InstallDepsTask`, `InstallProdDepsTask`
+- **NPM Tasks** (`src/tasks/npm/`): `BuildTask`, `InstallDepsTask`,
+  `InstallProdDepsTask`
 - **Compression Tasks** (`src/tasks/compression/`): `CompressTask`
 - **Cleanup Tasks** (`src/tasks/cleanup/`): `CleanupTask`, `PrepareTask`
 
@@ -85,8 +96,10 @@ Concrete task implementations representing atomic operations.
 
 External system integrations and gateways.
 
-- **`GitGateway`** (`src/infrastructure/git/git-gateway.ts`): Git clone operations via execa
-- **`NpmGateway`** (`src/infrastructure/npm/npm-gateway.ts`): NPM install and build operations via execa
+- **`GitGateway`** (`src/infrastructure/git/git-gateway.ts`): Git clone
+  operations via execa
+- **`NpmGateway`** (`src/infrastructure/npm/npm-gateway.ts`): NPM install and
+  build operations via execa
 
 ### 5. Vendor Layer (`src/vendor/`)
 
@@ -118,7 +131,8 @@ Tasks → Services → Infrastructure/Vendor
 
 ## Configuration
 
-Chemist expects a configuration file named `chemist.config.js` in the project root using ES module syntax.
+Chemist expects a configuration file named `chemist.config.js` in the project
+root using ES module syntax.
 
 **Required Fields:**
 
@@ -157,7 +171,8 @@ Shared compiler options used by all other configs:
 - **Module System:** ES Modules (`"type": "module"` in package.json)
 - **Module Resolution:** NodeNext (requires `.js` extensions in imports)
 - **Target:** ES2020
-- **Strict Mode:** Enabled with enhanced checks (`noUncheckedIndexedAccess`, `noPropertyAccessFromIndexSignature`)
+- **Strict Mode:** Enabled with enhanced checks (`noUncheckedIndexedAccess`,
+  `noPropertyAccessFromIndexSignature`)
 - **Output:** `lib/` directory (excluded from git)
 
 ### `tsconfig.json`
@@ -175,11 +190,14 @@ Type checking configuration:
 - Extends `tsconfig.base.json`
 - Adds `"noEmit": true` to skip file generation
 - **Source:** Both `src/` and `test/` directories
-- Used by `npm run typecheck` for comprehensive type checking without emitting files
+- Used by `npm run typecheck` for comprehensive type checking without emitting
+  files
 
 ## Barrel Exports
 
-The project uses barrelsby to auto-generate barrel exports in `src/index.ts`. A custom script adds `.js` extensions to imports (required for Node16 module resolution).
+The project uses barrelsby to auto-generate barrel exports in `src/index.ts`. A
+custom script adds `.js` extensions to imports (required for Node16 module
+resolution).
 
 **Process:**
 
@@ -187,7 +205,8 @@ The project uses barrelsby to auto-generate barrel exports in `src/index.ts`. A 
 2. `npm run format` formats the output
 3. `replace-in-files` adds `.js` extensions to import paths
 
-**Note:** Barrel generation runs during `npm run build` but NOT during `npm run build:ci`.
+**Note:** Barrel generation runs during `npm run build` but NOT during
+`npm run build:ci`.
 
 ## Testing
 
@@ -196,7 +215,8 @@ The project uses barrelsby to auto-generate barrel exports in `src/index.ts`. A 
 - **Mocking:** Uses testdouble library
 - **Coverage:**
   - Includes: `src/**/*.ts`
-  - Excludes: `src/index.ts`, `src/cli/cli.ts`, most `src/vendor/**` files (except `src/vendor/file-system.ts`)
+  - Excludes: `src/index.ts`, `src/cli/cli.ts`, most `src/vendor/**` files
+    (except `src/vendor/file-system.ts`)
 
 **Running a Single Test:**
 
@@ -238,12 +258,17 @@ chemist --help
 chemist prepare
 ```
 
-**Note:** The `prepare` and `dispose` commands are useful for testing config loading without requiring git credentials or performing a full build.
+**Note:** The `prepare` and `dispose` commands are useful for testing config
+loading without requiring git credentials or performing a full build.
 
 ## Key Patterns
 
-1. **Dependency Injection:** Classes use constructor injection with static factory methods (`.build()`)
-2. **Layered Architecture:** Clear separation between core, services, tasks, infrastructure, and vendor layers
+1. **Dependency Injection:** Classes use constructor injection with static
+   factory methods (`.build()`)
+2. **Layered Architecture:** Clear separation between core, services, tasks,
+   infrastructure, and vendor layers
 3. **Workflow Pattern:** Workflows compose tasks; tasks execute via services
-4. **Immutability:** Configuration objects are readonly; use `ReadonlyArray<T>` for array types
-5. **Single Responsibility:** Each task represents one atomic operation; services encapsulate related operations
+4. **Immutability:** Configuration objects are readonly; use `ReadonlyArray<T>`
+   for array types
+5. **Single Responsibility:** Each task represents one atomic operation;
+   services encapsulate related operations

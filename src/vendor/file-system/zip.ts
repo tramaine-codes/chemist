@@ -1,5 +1,5 @@
-import archiver, { type Archiver } from 'archiver';
 import type fs from 'node:fs';
+import { type Archiver, ZipArchive } from 'archiver';
 
 export class Zip {
   zip = async (
@@ -7,12 +7,12 @@ export class Zip {
     patterns: ReadonlyArray<string>,
     cwd: string
   ) => {
-    const archive = archiver('zip');
+    const archive = new ZipArchive();
 
     archive.pipe(stream);
-    for (const pattern of patterns) {
+    patterns.forEach((pattern) => {
       archive.glob(pattern, { cwd });
-    }
+    });
 
     await this.finalize(archive, stream);
   };

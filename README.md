@@ -1,6 +1,7 @@
 # Chemist
 
-Chemist is a packager that bundles source code within a standard Node.js project into a compressed file.
+Chemist is a packager that bundles source code within a standard Node.js project
+into a compressed file.
 
 ![Build Status](https://github.com/tramaine-codes/chemist/actions/workflows/main.yml/badge.svg)
 [![GitHub version](https://img.shields.io/github/package-json/v/tramaine-codes/chemist)](https://github.com/tramaine-codes/chemist#readme)
@@ -17,7 +18,9 @@ Ensure the following requirements are met prior to usage:
 
 **Using NVM (Node Version Manager):**
 
-If you use [NVM](https://github.com/nvm-sh/nvm), the project includes an `.nvmrc` file. Run the following command in the project root to use the correct Node.js version:
+If you use [NVM](https://github.com/nvm-sh/nvm), the project includes an
+`.nvmrc` file. Run the following command in the project root to use the correct
+Node.js version:
 
 ```bash
 nvm use
@@ -35,7 +38,8 @@ npm install --save-dev @triviumsoftware/chemist
 
 ### Configuration File
 
-Chemist looks for a config file named `chemist.config.js` in the project's root directory. The following is an example with all of the configurable settings:
+Chemist looks for a config file named `chemist.config.js` in the project's root
+directory. The following is an example with all of the configurable settings:
 
 ```javascript
 export default {
@@ -70,13 +74,15 @@ export default {
 
 ### Synthesis
 
-Chemist expects an NPM script named `build` to be defined in `package.json`. In other words, Chemist executes the following command to build the project:
+Chemist expects an NPM script named `build` to be defined in `package.json`. In
+other words, Chemist executes the following command to build the project:
 
 ```bash
 npm run build
 ```
 
-Chemist installs an executable named `chemist`. Run the following in the root of the project to bundle it as a compressed file:
+Chemist installs an executable named `chemist`. Run the following in the root of
+the project to bundle it as a compressed file:
 
 ```bash
 npx chemist
@@ -88,21 +94,28 @@ or
 npx chemist synth
 ```
 
-> NOTE: Chemist clones a fresh copy of the project's repository prior to building and bundling the project. It installs all of the project's dependencies after it's cloned in order to build the project. However, only production dependencies remain after the `synth` command completes.
+> NOTE: Chemist clones a fresh copy of the project's repository prior to
+> building and bundling the project. It installs all of the project's
+> dependencies after it's cloned in order to build the project. However, only
+> production dependencies remain after the `synth` command completes.
 
 ### Download
 
-Run the following in the root of the project to download the project from `git.url`.
+Run the following in the root of the project to download the project from
+`git.url`.
 
 ```bash
 npx chemist download --branch main
 ```
 
-The `--branch` flag (aliased as `-b`) indicates the branch to checkout once the clone from Git is complete. If the branch argument is omitted Chemist defaults to the main branch.
+The `--branch` flag (aliased as `-b`) indicates the branch to checkout once the
+clone from Git is complete. If the branch argument is omitted Chemist defaults
+to the main branch.
 
 ### Disposal
 
-Run the following in the root of the project to remove the .chemist and `compression.destination` directories:
+Run the following in the root of the project to remove the .chemist and
+`compression.destination` directories:
 
 ```bash
 npx chemist dispose
@@ -114,4 +127,5 @@ npx chemist dispose
 
 ## License
 
-Chemist is distributed under the MIT License. See the LICENSE file for more information.
+Chemist is distributed under the MIT License. See the LICENSE file for more
+information.
