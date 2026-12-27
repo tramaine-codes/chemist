@@ -1,9 +1,9 @@
-import type { ProjectContext } from '../models/project-context.js';
 import { CleanupService } from '../../services/cleanup-service.js';
 import { GitService } from '../../services/git-service.js';
 import { CleanupTask } from '../../tasks/cleanup/cleanup-task.js';
-import { CloneTask } from '../../tasks/git/clone-task.js';
 import { PrepareTask } from '../../tasks/cleanup/prepare-task.js';
+import { CloneTask } from '../../tasks/git/clone-task.js';
+import type { ProjectContext } from '../models/project-context.js';
 
 export class DownloadWorkflow {
   constructor(

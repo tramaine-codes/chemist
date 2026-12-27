@@ -11,8 +11,8 @@ it, installs production dependencies, and creates a compressed archive.
 
 ## Prerequisites
 
-- **Node.js:** Version 20 or higher (specified in `package.json` engines field)
-- **NVM:** The project includes an `.nvmrc` file set to Node 20. Run `nvm use`
+- **Node.js:** Version 22 or higher (specified in `package.json` engines field)
+- **NVM:** The project includes an `.nvmrc` file set to Node 22. Run `nvm use`
   to automatically switch to the correct version.
 
 ## Development Commands
@@ -20,8 +20,7 @@ it, installs production dependencies, and creates a compressed archive.
 ### Build & Test
 
 ```bash
-npm run build          # Full build: clean → barrels → test → compile TypeScript
-npm run build:ci       # CI build: clean → test → compile (no barrel generation)
+npm run build          # Full build: clean → lint → typecheck → test → compile (also used by CI and prepack)
 npm test              # Run all tests
 npm run test:watch    # Run tests in watch mode
 npm run test:cov      # Run tests with coverage report
@@ -31,15 +30,14 @@ npm run typecheck     # Type check without emitting files
 ### Code Quality
 
 ```bash
-npm run lint          # Lint with ESLint
-npm run lint:fix      # Lint and auto-fix issues
-npm run format        # Format code with Prettier
+npm run lint          # Lint, format check, and import order check with Biome
+npm run lint:fix      # Lint and auto-fix issues (incl. formatting and import sorting)
+npm run format        # Format code and organize imports with Biome (no lint fixes)
 ```
 
 ### Other Commands
 
 ```bash
-npm run barrels       # Generate barrel exports (auto-runs during build)
 npm run clean         # Remove lib/ and coverage/ directories
 npm run release       # Create a release (CI mode)
 ```
@@ -55,7 +53,7 @@ Application orchestration and domain logic.
 - **`Application`** (`src/core/application.ts`): Main entry point. Coordinates
   configuration loading, workflow selection, and task execution.
 - **`ConfigurationService`** (`src/core/config/configuration-service.ts`): Loads
-  and merges configuration from `chemist.config.cjs` with runtime options.
+  and merges configuration from `chemist.config.js` with runtime options.
 - **Models** (`src/core/models/`):
   - `ProjectContext`: Domain model representing the project's configuration and
     computed paths
@@ -181,7 +179,7 @@ Main build configuration:
 
 - Extends `tsconfig.base.json`
 - **Source:** `src/` directory only
-- Used by `npm run build` and `npm run build:ci`
+- Used by `npm run build`
 
 ### `tsconfig.typecheck.json`
 
@@ -193,20 +191,12 @@ Type checking configuration:
 - Used by `npm run typecheck` for comprehensive type checking without emitting
   files
 
-## Barrel Exports
+## Package Entry Point
 
-The project uses barrelsby to auto-generate barrel exports in `src/index.ts`. A
-custom script adds `.js` extensions to imports (required for Node16 module
-resolution).
-
-**Process:**
-
-1. `barrelsby -c barrelsby.json` generates exports
-2. `npm run format` formats the output
-3. `replace-in-files` adds `.js` extensions to import paths
-
-**Note:** Barrel generation runs during `npm run build` but NOT during
-`npm run build:ci`.
+`src/index.ts` is the package's public entry point (`main`/`types`). It is
+maintained by hand: add an `export * from './path/to/module.js';` line for any
+module that should be part of the public API. Import paths must include the
+`.js` extension (required for NodeNext module resolution).
 
 ## Testing
 

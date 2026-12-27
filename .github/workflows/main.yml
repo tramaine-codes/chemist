@@ -27,5 +27,4 @@ jobs:
           node-version: ${{ matrix.node-version }}
       - run: npm install npm@latest -g
       - run: npm install
-      - run: npm run typecheck
-      - run: npm run build:ci
+      - run: npm run build

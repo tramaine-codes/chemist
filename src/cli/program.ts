@@ -1,6 +1,6 @@
 import { Command } from 'commander';
-import type { RuntimeOptions } from '../core/models/project-config.js';
 import { Application } from '../core/application.js';
+import type { RuntimeOptions } from '../core/models/project-config.js';
 import { Release } from './release.js';
 import { Title, type TitleLogger } from './title.js';
 

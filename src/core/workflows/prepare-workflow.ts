@@ -1,7 +1,7 @@
-import type { ProjectContext } from '../models/project-context.js';
 import { CleanupService } from '../../services/cleanup-service.js';
 import { CleanupTask } from '../../tasks/cleanup/cleanup-task.js';
 import { PrepareTask } from '../../tasks/cleanup/prepare-task.js';
+import type { ProjectContext } from '../models/project-context.js';
 
 export class PrepareWorkflow {
   constructor(

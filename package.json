@@ -26,19 +26,15 @@
     "@biomejs/biome": "2.6.12",
     "@commitlint/cli": "21.3.0",
     "@commitlint/config-conventional": "21.3.0",
-    "@eslint/js": "10.0.1",
     "@release-it/conventional-changelog": "12.0.2",
     "@types/archiver": "8.0.0",
     "@types/node": "26.6.12",
     "@vitest/coverage-v8": "5.1.2",
-    "barrelsby": "2.8.1",
     "del-cli": "8.0.1",
     "husky": "9.1.7",
     "lint-staged": "17.7.1",
     "release-it": "21.3.0",
-    "replace-in-files-cli": "4.0.0",
     "testdouble": "4.1.0",
-    "tsx": "4.23.16",
     "typescript": "7.1.2",
     "vitest": "5.1.2"
   },
@@ -66,11 +62,9 @@
     "access": "public"
   },
   "scripts": {
-    "barrels": "barrelsby -c barrelsby.json && npm run format && replace-in-files --regex=$'(export * from \\'.+)?\\';\\n' --replacement=$'$1.js\\';\\n' ./src/index.ts",
-    "build": "npm run clean && npm run barrels && npm test && tsc",
-    "build:ci": "npm run clean && npm test && tsc",
+    "build": "npm run clean && npm run lint && npm run typecheck && npm test && tsc",
     "clean": "del-cli lib coverage",
-    "format": "biome format --write .",
+    "format": "biome check --write --linter-enabled=false .",
     "lint": "biome check .",
     "lint:fix": "biome check --write .",
     "prepack": "npm run build",
@@ -80,7 +74,7 @@
     "test:cov": "vitest run --coverage",
     "test:watch": "vitest",
     "typecheck": "tsc -p ./tsconfig.typecheck.json",
-    "watch": "tsc -c"
+    "watch": "tsc -w"
   },
   "repository": {
     "type": "git",

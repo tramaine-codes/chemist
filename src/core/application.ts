@@ -1,7 +1,7 @@
+import { ListrTaskRunner } from '../tasks/task-runner.js';
+import { ConfigurationService } from './config/configuration-service.js';
 import type { RuntimeOptions } from './models/project-config.js';
 import { ProjectContext } from './models/project-context.js';
-import { ConfigurationService } from './config/configuration-service.js';
-import { ListrTaskRunner } from '../tasks/task-runner.js';
 import { CleanupWorkflow } from './workflows/cleanup-workflow.js';
 import { DownloadWorkflow } from './workflows/download-workflow.js';
 import { PrepareWorkflow } from './workflows/prepare-workflow.js';

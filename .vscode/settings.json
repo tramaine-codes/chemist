@@ -12,6 +12,5 @@
   "editor.tabSize": 2,
   "js/ts.experimental.useTsgo": true,
   "js/ts.tsdk.path": "./node_modules/typescript",
-  "kiroAgent.configureMCP": "Disabled",
   "prettier.enable": false
 }

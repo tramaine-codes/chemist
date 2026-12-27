@@ -1,7 +1,7 @@
-import { deleteAsync } from 'del';
-import { makeDirectory } from 'make-dir';
 import fs from 'node:fs';
 import { basename } from 'node:path';
+import { deleteAsync } from 'del';
+import { makeDirectory } from 'make-dir';
 
 export class FileOperations {
   rm = async (patterns: ReadonlyArray<string>) => await deleteAsync(patterns);
