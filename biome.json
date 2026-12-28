@@ -36,6 +36,14 @@
       "proseWrap": "always"
     }
   },
+  "overrides": [
+    {
+      "includes": [".release-it.ts"],
+      "linter": {
+        "rules": { "suspicious": { "noTemplateCurlyInString": "off" } }
+      }
+    }
+  ],
   "vcs": {
     "clientKind": "git",
     "enabled": true,

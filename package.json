@@ -3,7 +3,6 @@
     "fsevents@2.3.3": true,
     "esbuild@0.28.2": true
   },
-  "author": "Tramaine L. Gillus",
   "bin": {
     "chemist": "lib/cli/cli.js"
   },

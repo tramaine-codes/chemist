@@ -123,7 +123,7 @@ npx chemist dispose
 
 ## Author
 
-[Tramaine Gillus](https://tramaine.me)
+[Tramaine Codes](https://tramaine.dev)
 
 ## License
 
