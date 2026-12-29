@@ -1,5 +1,5 @@
-import { Loader } from '../../vendor/loader/loader.js';
-import { Is } from '../../vendor/type/is.js';
+import { Loader } from '../../provider/loader/loader.js';
+import { Is } from '../../provider/type/is.js';
 import type {
   ProjectConfig,
   RuntimeOptions,

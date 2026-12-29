@@ -1,7 +1,7 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with
-code in this repository.
+This file provides guidance to Claude Code when working with code in this
+repository.
 
 ## Project Overview
 
@@ -99,7 +99,7 @@ External system integrations and gateways.
 - **`NpmGateway`** (`src/infrastructure/npm/npm-gateway.ts`): NPM install and
   build operations via execa
 
-### 5. Vendor Layer (`src/vendor/`)
+### 5. Provider Layer (`src/provider/`)
 
 Abstractions over third-party libraries. Provides clean interfaces for:
 
@@ -124,7 +124,7 @@ Task List Generation
   ↓
 ListrTaskRunner → Execute Tasks
   ↓
-Tasks → Services → Infrastructure/Vendor
+Tasks → Services → Infrastructure/Provider
 ```
 
 ## Configuration
@@ -205,8 +205,8 @@ module that should be part of the public API. Import paths must include the
 - **Mocking:** Uses testdouble library
 - **Coverage:**
   - Includes: `src/**/*.ts`
-  - Excludes: `src/index.ts`, `src/cli/cli.ts`, most `src/vendor/**` files
-    (except `src/vendor/file-system.ts`)
+  - Excludes: `src/index.ts`, `src/cli/cli.ts`, most `src/provider/**` files
+    (except `src/provider/file-system/file-system.ts`)
 
 **Running a Single Test:**
 
@@ -256,7 +256,7 @@ loading without requiring git credentials or performing a full build.
 1. **Dependency Injection:** Classes use constructor injection with static
    factory methods (`.build()`)
 2. **Layered Architecture:** Clear separation between core, services, tasks,
-   infrastructure, and vendor layers
+   infrastructure, and provider layers
 3. **Workflow Pattern:** Workflows compose tasks; tasks execute via services
 4. **Immutability:** Configuration objects are readonly; use `ReadonlyArray<T>`
    for array types

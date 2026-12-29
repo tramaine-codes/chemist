@@ -1,4 +1,4 @@
-import { Process } from '../../vendor/process/process.js';
+import { Process } from '../../provider/process/process.js';
 
 export class NpmGateway {
   constructor(private readonly process: Process) {}

@@ -1,5 +1,5 @@
-import { Box } from '../vendor/text/box.js';
-import { Chalk } from '../vendor/text/chalk.js';
+import { Box } from '../provider/text/box.js';
+import { Chalk } from '../provider/text/chalk.js';
 
 export class Title {
   constructor(

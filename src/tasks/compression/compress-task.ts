@@ -1,7 +1,7 @@
 import type { ProjectContext } from '../../core/models/project-context.js';
+import { FileSystem } from '../../provider/file-system/file-system.js';
+import { Package } from '../../provider/pkg/package.js';
 import type { BundlerService } from '../../services/bundler-service.js';
-import { FileSystem } from '../../vendor/file-system/file-system.js';
-import { Package } from '../../vendor/pkg/package.js';
 import type { Task } from '../base.js';
 
 export class CompressTask implements Task {

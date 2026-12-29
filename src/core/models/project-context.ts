@@ -1,5 +1,5 @@
-import { Package } from '../../vendor/pkg/package.js';
-import { Is } from '../../vendor/type/is.js';
+import { Package } from '../../provider/pkg/package.js';
+import { Is } from '../../provider/type/is.js';
 import type { MergedConfig } from './project-config.js';
 
 export class ProjectContext {

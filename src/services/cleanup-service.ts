@@ -1,4 +1,4 @@
-import { FileSystem } from '../vendor/file-system/file-system.js';
+import { FileSystem } from '../provider/file-system/file-system.js';
 
 export class CleanupService {
   constructor(private readonly fs: FileSystem) {}
