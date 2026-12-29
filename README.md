@@ -14,17 +14,8 @@ into a compressed file.
 Ensure the following requirements are met prior to usage:
 
 - Node.js 22.24.0+, 24.24.0+, or 26.15.0+
-- Git installed
-
-**Using NVM (Node Version Manager):**
-
-If you use [NVM](https://github.com/nvm-sh/nvm), the project includes an
-`.nvmrc` file. Run the following command in the project root to use the correct
-Node.js version:
-
-```bash
-nvm use
-```
+- npm (Chemist runs `npm install` and `npm run build` in the cloned project)
+- Git
 
 ## Installation
 
@@ -38,8 +29,13 @@ npm install --save-dev @triviumsoftware/chemist
 
 ### Configuration File
 
-Chemist looks for a config file named `chemist.config.js` in the project's root
-directory. The following is an example with all of the configurable settings:
+Chemist loads its configuration with
+[cosmiconfig](https://github.com/cosmiconfig/cosmiconfig) from the directory
+where you run it (usually the project root). Any of cosmiconfig's standard
+locations work, including `chemist.config.js`, `chemist.config.ts`,
+`.chemistrc.json`, `.chemistrc.yaml`, or a `chemist` key in `package.json`.
+
+The following `chemist.config.js` shows all of the configurable settings:
 
 ```javascript
 export default {
@@ -51,26 +47,33 @@ export default {
     destination: 'dist',
     include: ['lib/**/*', 'node_modules/**/*', 'package.json'],
   },
+  download: {
+    destination: '.chemist',
+  },
 };
 ```
 
 ### Configuration Settings
 
-| Setting                   | Description                                                                            |
-| ------------------------- | -------------------------------------------------------------------------------------- |
-| `name`                    | Name of the project. Used in the compressed file name                                  |
-| `git.url`                 | Repo whose source code is cloned and compressed                                        |
-| `compression.destination` | Directory where the compressed file is saved                                           |
-| `compression.include`     | Directories/files included in the compressed file (NOTE: valid glob patterns required) |
+| Setting                   | Required | Description                                                                                      |
+| ------------------------- | -------- | ------------------------------------------------------------------------------------------------ |
+| `name`                    | Yes      | Name of the project. Used in the compressed file name                                            |
+| `git.url`                 | Yes      | Repo whose source code is cloned and compressed                                                  |
+| `compression.destination` | Yes      | Directory where the compressed file is saved                                                     |
+| `compression.include`     | Yes      | Glob patterns for the files included in the compressed file, relative to the cloned project root |
+| `download.destination`    | No       | Directory the project is cloned into. Defaults to `.chemist`                                     |
 
 ### Commands
 
-| Command            | Description                                               |
-| ------------------ | --------------------------------------------------------- |
-| `chemist`          | Bundle the project as a compressed file                   |
-| `chemist synth`    | Bundle the project as a compressed file                   |
-| `chemist download` | Clone project from Git (Does not create compressed file.) |
-| `chemist dispose`  | Delete .chemist and `compression.destination` directories |
+| Command            | Alias   | Description                                                                                         |
+| ------------------ | ------- | --------------------------------------------------------------------------------------------------- |
+| `chemist`          |         | Same as `chemist synth` (the default command)                                                       |
+| `chemist synth`    | `build` | Bundle the project as a compressed file                                                             |
+| `chemist download` |         | Clone the project from Git (does not create a compressed file)                                      |
+| `chemist prepare`  | `prep`  | Delete the download and `compression.destination` directories, then recreate the download directory |
+| `chemist dispose`  | `clean` | Delete the download and `compression.destination` directories                                       |
+
+`synth` and `download` accept `-b, --branch <branch>` (default: `main`).
 
 ### Synthesis
 
@@ -94,6 +97,10 @@ or
 npx chemist synth
 ```
 
+The compressed file is saved as
+`<compression.destination>/<name>-<version>.zip`, where `<version>` comes from
+the cloned project's `package.json`.
+
 > NOTE: Chemist clones a fresh copy of the project's repository prior to
 > building and bundling the project. It installs all of the project's
 > dependencies after it's cloned in order to build the project. However, only
@@ -108,18 +115,25 @@ Run the following in the root of the project to download the project from
 npx chemist download --branch main
 ```
 
-The `--branch` flag (aliased as `-b`) indicates the branch to checkout once the
-clone from Git is complete. If the branch argument is omitted Chemist defaults
-to the main branch.
+The `--branch` flag (aliased as `-b`) selects the branch to clone. Chemist
+clones only that branch (`git clone -b <branch> --single-branch`). If the flag
+is omitted, Chemist uses `main`.
 
 ### Disposal
 
-Run the following in the root of the project to remove the .chemist and
-`compression.destination` directories:
+Run the following in the root of the project to remove the download (`.chemist`
+by default) and `compression.destination` directories:
 
 ```bash
 npx chemist dispose
 ```
+
+## Contributing
+
+Chemist is developed on the Node.js and npm versions pinned in `package.json`
+(`volta`), `.nvmrc`, and `.node-version`. With [Volta](https://volta.sh) they're
+selected automatically; with [NVM](https://github.com/nvm-sh/nvm), run
+`nvm use`. `npm run build` runs the same checks as CI.
 
 ## Author
 
