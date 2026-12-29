@@ -12,7 +12,7 @@ export class FileSystem {
   };
 
   mkdir = async (path: string) => {
-    this.operations.mkdir(path);
+    await this.operations.mkdir(path);
   };
 
   zip = async (
@@ -20,6 +20,7 @@ export class FileSystem {
     patterns: ReadonlyArray<string>,
     cwd: string
   ) => {
+    await this.operations.mkdir(this.operations.dirname(destination));
     await this.compressor.zip(
       this.operations.writeStream(destination),
       patterns,

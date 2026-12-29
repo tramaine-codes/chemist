@@ -1,5 +1,5 @@
 import fs from 'node:fs';
-import { basename } from 'node:path';
+import { basename, dirname } from 'node:path';
 import { deleteAsync } from 'del';
 import { makeDirectory } from 'make-dir';
 
@@ -11,4 +11,6 @@ export class FileOperations {
   writeStream = (path: string) => fs.createWriteStream(path);
 
   basename = (path: string) => basename(path);
+
+  dirname = (path: string) => dirname(path);
 }
