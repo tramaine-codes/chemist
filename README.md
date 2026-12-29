@@ -5,8 +5,8 @@ into a compressed file.
 
 ![Build Status](https://github.com/tramaine-codes/chemist/actions/workflows/ci.yml/badge.svg)
 [![GitHub version](https://img.shields.io/github/package-json/v/tramaine-codes/chemist)](https://github.com/tramaine-codes/chemist#readme)
-[![NPM version](https://img.shields.io/npm/v/@triviumsoftware/chemist)](https://www.npmjs.com/package/@triviumsoftware/chemist)
-[![License](https://img.shields.io/npm/l/@triviumsoftware/chemist)](https://github.com/tramaine-codes/chemist/blob/main/LICENSE)
+[![NPM version](https://img.shields.io/npm/v/@tramaine-codes/chemist)](https://www.npmjs.com/package/@tramaine-codes/chemist)
+[![License](https://img.shields.io/npm/l/@tramaine-codes/chemist)](https://github.com/tramaine-codes/chemist/blob/main/LICENSE)
 [![code style: biome](https://img.shields.io/badge/code_style-biome-60a5fa.svg?style=flat-square)](https://biomejs.dev)
 
 ## Prerequisites
@@ -22,7 +22,7 @@ Ensure the following requirements are met prior to usage:
 Via NPM:
 
 ```bash
-npm install --save-dev @triviumsoftware/chemist
+npm install --save-dev @tramaine-codes/chemist
 ```
 
 ## Usage

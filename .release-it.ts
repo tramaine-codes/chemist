@@ -13,7 +13,8 @@ export default {
     releaseName: 'v${version}',
   },
   npm: {
-    publish: true,
+    // Published by .github/workflows/release.yml (npm trusted publishing).
+    publish: false,
   },
   plugins: {
     '@release-it/conventional-changelog': {

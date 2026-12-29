@@ -59,7 +59,7 @@
   ],
   "license": "MIT",
   "main": "./lib/index.js",
-  "name": "@triviumsoftware/chemist",
+  "name": "@tramaine-codes/chemist",
   "publishConfig": {
     "access": "public"
   },
