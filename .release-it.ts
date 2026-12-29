@@ -6,7 +6,7 @@ export default {
     commitArgs: ['-S'],
     tagAnnotation: 'release v${version}',
     tagName: 'v${version}',
-    tagArgs: ['-S'],
+    tagArgs: ['-s'],
   },
   github: {
     release: true,
