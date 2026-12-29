@@ -1,3 +1,24 @@
+# Changelog
+
+## 3.0.0 (2026-12-29)
+
+### ⚠ BREAKING CHANGES
+
+- the package is now @tramaine-codes/chemist (previously
+  @triviumsoftware/pack-it) and requires Node.js ^22.24.0 || ^24.24.0 || >=26.15.0.
+
+### build
+
+- publish as @tramaine-codes/chemist via trusted publishing
+  ([12301d3](https://github.com/tramaine-codes/chemist/commit/12301d3c1dd64385224f98cc51487ae25e6fd6e7))
+
+### Bug Fixes
+
+- create the compression destination before writing the archive
+  ([9a83017](https://github.com/tramaine-codes/chemist/commit/9a8301794baa372b02eb355ccc6749f3e37142d8))
+- pass clone arguments to git in the correct order
+  ([b39dcc3](https://github.com/tramaine-codes/chemist/commit/b39dcc3af0fcfd40d87bd636a5e06dfe921ba861))
+
 ## [2.0.5](https://github.com/tramaine-codes/chemist/compare/v2.0.4...v2.0.5) (2022-08-08)
 
 ## [2.0.4](https://github.com/tramaine-codes/chemist/compare/v2.0.3...v2.0.4) (2022-08-08)
