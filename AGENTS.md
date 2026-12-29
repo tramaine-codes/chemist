@@ -11,9 +11,14 @@ it, installs production dependencies, and creates a compressed archive.
 
 ## Prerequisites
 
-- **Node.js:** Version 22 or higher (specified in `package.json` engines field)
-- **NVM:** The project includes an `.nvmrc` file set to Node 22. Run `nvm use`
-  to automatically switch to the correct version.
+- **Development:** Node.js 26.15.1 and npm 12.2.3, pinned in `package.json`
+  (`volta`) and in `.nvmrc` / `.node-version` for other version managers (for
+  example, `nvm use`). `.npmrc` sets `engine-strict=true`.
+- **Supported by the package:** `engines.node` in `package.json`, currently
+  `^22.24.0 || ^24.24.0 || >=26.15.0`. This is the oldest supported Node LTS at
+  the patch versions the runtime dependencies require. Recompute it with
+  `npm run engines:node` after updating dependencies. CI tests every supported
+  LTS line.
 
 ## Development Commands
 
@@ -39,6 +44,7 @@ npm run format        # Format code and organize imports with Biome (no lint fix
 
 ```bash
 npm run clean         # Remove lib/ and coverage/ directories
+npm run engines:node  # Compute engines.node from the runtime dependencies
 npm run release       # Create a release (CI mode)
 ```
 
@@ -177,6 +183,10 @@ Shared compiler options used by all other configs:
 
 - **Module System:** ES Modules (`"type": "module"` in package.json)
 - **Module Resolution:** NodeNext (requires `.js` extensions in imports)
+- **`verbatimModuleSyntax`:** Type-only imports must use `import type`
+- **Types:** Only `@types/node` is loaded (`"types": ["node"]`). It's pinned to
+  the oldest supported LTS major (22.x), so typecheck rejects Node APIs that
+  don't exist on every supported version. `.ncurc.js` keeps it on 22.x.
 - **Target / lib:** ES2024 (the newest ES version the oldest supported Node LTS,
   Node 22, fully supports)
 - **Strict Mode:** Enabled with additional checks (`noImplicitOverride`,
@@ -197,7 +207,8 @@ Main build configuration:
 Type checking configuration:
 
 - Extends `tsconfig.base.json`
-- Adds `"noEmit": true` to skip file generation
+- Adds `"noEmit": true` to skip file generation and `"rootDir": "."` so tests
+  outside `src/` are included
 - **Source:** Both `src/` and `test/` directories
 - Used by `npm run typecheck` for comprehensive type checking without emitting
   files
@@ -211,7 +222,7 @@ module that should be part of the public API. Import paths must include the
 
 ## Testing
 
-- **Framework:** Vitest
+- **Framework:** Vitest, configured in `vitest.config.ts`
 - **Test Files:** Located in `test/`, named `*.test.ts`, and largely mirroring
   the `src/` structure (for example, `test/provider/file-system.test.ts` covers
   `src/provider/file-system/file-system.ts`)

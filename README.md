@@ -3,17 +3,17 @@
 Chemist is a packager that bundles source code within a standard Node.js project
 into a compressed file.
 
-![Build Status](https://github.com/tramaine-codes/chemist/actions/workflows/main.yml/badge.svg)
+![Build Status](https://github.com/tramaine-codes/chemist/actions/workflows/ci.yml/badge.svg)
 [![GitHub version](https://img.shields.io/github/package-json/v/tramaine-codes/chemist)](https://github.com/tramaine-codes/chemist#readme)
 [![NPM version](https://img.shields.io/npm/v/@triviumsoftware/chemist)](https://www.npmjs.com/package/@triviumsoftware/chemist)
 [![License](https://img.shields.io/npm/l/@triviumsoftware/chemist)](https://github.com/tramaine-codes/chemist/blob/main/LICENSE)
-[![code style: prettier](https://img.shields.io/badge/code_style-prettier-ff69b4.svg?style=flat-square)](https://github.com/prettier/prettier)
+[![code style: biome](https://img.shields.io/badge/code_style-biome-60a5fa.svg?style=flat-square)](https://biomejs.dev)
 
 ## Prerequisites
 
 Ensure the following requirements are met prior to usage:
 
-- Node.js 20 or higher
+- Node.js 22.24.0+, 24.24.0+, or 26.15.0+
 - Git installed
 
 **Using NVM (Node Version Manager):**

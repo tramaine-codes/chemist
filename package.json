@@ -1,11 +1,12 @@
 {
   "allowScripts": {
-    "fsevents@2.3.3": true,
-    "esbuild@0.28.2": true
+    "fsevents@2.3.3": true
   },
+  "author": "Tramaine G. <contact@tramaine.dev> (https://github.com/tramaine-codes)",
   "bin": {
     "chemist": "lib/cli/cli.js"
   },
+  "bugs": "https://github.com/tramaine-codes/chemist/issues",
   "dependencies": {
     "@sindresorhus/is": "8.1.0",
     "archiver": "8.0.0",
@@ -27,23 +28,25 @@
     "@commitlint/config-conventional": "21.3.0",
     "@release-it/conventional-changelog": "12.0.2",
     "@types/archiver": "8.0.0",
-    "@types/node": "26.6.12",
+    "@types/node": "22.20.8",
     "@vitest/coverage-v8": "5.1.2",
     "del-cli": "8.0.1",
     "husky": "9.1.7",
     "lint-staged": "17.7.1",
+    "npm-check-updates": "23.1.1",
     "release-it": "21.3.0",
+    "semver": "7.8.6",
     "testdouble": "4.1.0",
     "typescript": "7.1.2",
     "vitest": "5.1.2"
   },
   "engines": {
-    "node": ">=22",
-    "npm": ">=11"
+    "node": "^22.24.0 || ^24.24.0 || >=26.15.0"
   },
   "files": [
     "/lib"
   ],
+  "homepage": "https://github.com/tramaine-codes/chemist#readme",
   "keywords": [
     "build",
     "build-tool",
@@ -60,9 +63,14 @@
   "publishConfig": {
     "access": "public"
   },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tramaine-codes/chemist.git"
+  },
   "scripts": {
     "build": "npm run clean && npm run lint && npm run typecheck && npm test && tsc",
-    "clean": "del-cli lib coverage",
+    "clean": "del-cli coverage lib",
+    "engines:node": "node scripts/min-engines.js 22",
     "format": "biome check --write --linter-enabled=false .",
     "lint": "biome check .",
     "lint:fix": "biome check --write .",
@@ -75,11 +83,11 @@
     "typecheck": "tsc -p ./tsconfig.typecheck.json",
     "watch": "tsc -w"
   },
-  "repository": {
-    "type": "git",
-    "url": "git+ssh://git@github.com/tramaine-codes/chemist.git"
-  },
   "type": "module",
   "types": "./lib/index.d.ts",
-  "version": "2.0.5"
+  "version": "2.0.5",
+  "volta": {
+    "node": "26.15.1",
+    "npm": "12.2.3"
+  }
 }

@@ -1,14 +1,17 @@
-.chemist
-coverage
-dist
+/coverage
+/node_modules
+/tmp
 .env
-.eslintcache
-lib
-log*
-!log*.ts
-node_modules
-npm-debug.log*
-*.swp
-tmp
-yarn-debug.log*
-yarn-error.log*
+.env.*
+!.env.example
+*.tsbuildinfo
+*.log
+.DS_Store
+.claude/settings.local.json
+
+# Compiled output
+/lib
+
+# chemist's own output when it packages this repository
+/.chemist
+/dist
