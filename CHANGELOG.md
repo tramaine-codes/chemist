@@ -1,5 +1,7 @@
 # Changelog
 
+## [3.0.1](https://github.com/tramaine-codes/chemist/compare/v3.0.0...v3.0.1) (2026-12-29)
+
 ## 3.0.0 (2026-12-29)
 
 ### ⚠ BREAKING CHANGES
