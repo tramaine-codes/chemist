@@ -20,4 +20,4 @@ jobs:
           registry-url: https://registry.npmjs.org
       - run: npm install --global npm@$(node -p "require('./package.json').volta.npm")
       - run: npm ci
-      - run: npm publish
+      - run: npm stage publish
